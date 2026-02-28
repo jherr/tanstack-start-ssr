@@ -14,7 +14,7 @@ function ClientRoute() {
   return (
     <main className="page-wrap px-4 pb-8 pt-14">
       <section className="island-shell rise-in rounded-2xl p-6 sm:p-8">
-        <span className="mb-2 inline-block rounded-full border border-[--chip-line] bg-[--chip-bg] px-2.5 py-1 font-mono text-xs text-[var(--lagoon-deep)]">
+        <span className="mb-2 inline-block rounded-full border border-[--chip-line] bg-[--chip-bg] px-2.5 py-1 font-mono text-xs text-[--lagoon-deep]">
           ssr: false
         </span>
         <h1 className="display-title mb-2 text-3xl font-bold text-[--sea-ink] sm:text-4xl">
