@@ -1,88 +1,62 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { Link, createFileRoute } from '@tanstack/react-router'
 
-export const Route = createFileRoute('/')({ component: App })
+export const Route = createFileRoute('/')({ component: Home })
 
-function App() {
+const examples = [
+  {
+    to: '/pokemon/with-loader' as const,
+    title: 'Loader (Full SSR)',
+    desc: 'Data is fetched on the server via the loader calling a server function. The HTML arrives fully rendered.',
+    tag: 'ssr: true (default)',
+  },
+  {
+    to: '/pokemon/client' as const,
+    title: 'Client Only',
+    desc: 'SSR is disabled. The shell streams down empty, then the client fetches data via the server function.',
+    tag: 'ssr: false',
+  },
+  {
+    to: '/pokemon/data-only' as const,
+    title: 'Data Only',
+    desc: 'The server runs the loader and serializes data, but the component renders only on the client.',
+    tag: "ssr: 'data-only'",
+  },
+] as const
+
+function Home() {
   return (
     <main className="page-wrap px-4 pb-8 pt-14">
       <section className="island-shell rise-in relative overflow-hidden rounded-[2rem] px-6 py-10 sm:px-10 sm:py-14">
         <div className="pointer-events-none absolute -left-20 -top-24 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(79,184,178,0.32),transparent_66%)]" />
         <div className="pointer-events-none absolute -bottom-20 -right-20 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(47,106,74,0.18),transparent_66%)]" />
-        <p className="island-kicker mb-3">TanStack Start Base Template</p>
+        <p className="island-kicker mb-3">TanStack Start</p>
         <h1 className="display-title mb-5 max-w-3xl text-4xl leading-[1.02] font-bold tracking-tight text-[var(--sea-ink)] sm:text-6xl">
-          Island hours, but for product teams.
+          SSR Strategies
         </h1>
-        <p className="mb-8 max-w-2xl text-base text-[var(--sea-ink-soft)] sm:text-lg">
-          A tropical, breathable app starter with full-document SSR, server
-          functions, streaming, and type-safe routing. Calm on the eyes. Fast in
-          production.
+        <p className="mb-0 max-w-2xl text-base text-[var(--sea-ink-soft)] sm:text-lg">
+          Three ways to load data with server functions. Each route fetches the
+          same 20 Pok&eacute;mon, but the <em>when</em> and <em>where</em> of
+          rendering differ.
         </p>
-        <div className="flex flex-wrap gap-3">
-          <a
-            href="/blog"
-            className="rounded-full border border-[rgba(50,143,151,0.3)] bg-[rgba(79,184,178,0.14)] px-5 py-2.5 text-sm font-semibold text-[var(--lagoon-deep)] no-underline transition hover:-translate-y-0.5 hover:bg-[rgba(79,184,178,0.24)]"
-          >
-            Explore Posts
-          </a>
-          <a
-            href="https://tanstack.com/router"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full border border-[rgba(23,58,64,0.2)] bg-white/50 px-5 py-2.5 text-sm font-semibold text-[var(--sea-ink)] no-underline transition hover:-translate-y-0.5 hover:border-[rgba(23,58,64,0.35)]"
-          >
-            Router Guide
-          </a>
-        </div>
       </section>
 
-      <section className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {[
-          [
-            'Type-Safe Routing',
-            'Routes and links stay in sync across every page.',
-          ],
-          [
-            'Server Functions',
-            'Call server code from your UI without creating API boilerplate.',
-          ],
-          [
-            'Streaming by Default',
-            'Ship progressively rendered responses for faster experiences.',
-          ],
-          [
-            'Tailwind Native',
-            'Design quickly with utility-first styling and custom tokens.',
-          ],
-        ].map(([title, desc], index) => (
-          <article
-            key={title}
-            className="island-shell feature-card rise-in rounded-2xl p-5"
-            style={{ animationDelay: `${index * 90 + 80}ms` }}
+      <section className="mt-8 grid gap-4 sm:grid-cols-3">
+        {examples.map(({ to, title, desc, tag }, i) => (
+          <Link
+            key={to}
+            to={to}
+            className="island-shell feature-card rise-in group block rounded-2xl p-5 no-underline"
+            style={{ animationDelay: `${i * 90 + 80}ms` }}
           >
-            <h2 className="mb-2 text-base font-semibold text-[var(--sea-ink)]">
+            <span className="mb-2 inline-block rounded-full border border-[var(--chip-line)] bg-[var(--chip-bg)] px-2.5 py-1 font-mono text-xs text-[var(--lagoon-deep)]">
+              {tag}
+            </span>
+            <h2 className="mb-2 text-lg font-semibold text-[var(--sea-ink)] group-hover:text-[var(--lagoon-deep)]">
               {title}
             </h2>
             <p className="m-0 text-sm text-[var(--sea-ink-soft)]">{desc}</p>
-          </article>
+          </Link>
         ))}
-      </section>
-
-      <section className="island-shell mt-8 rounded-2xl p-6">
-        <p className="island-kicker mb-2">Quick Start</p>
-        <ul className="m-0 list-disc space-y-2 pl-5 text-sm text-[var(--sea-ink-soft)]">
-          <li>
-            Edit <code>src/routes/index.tsx</code> to customize the hero and
-            product narrative.
-          </li>
-          <li>
-            Update <code>src/components/Header.tsx</code> and{' '}
-            <code>src/components/Footer.tsx</code> for brand links.
-          </li>
-          <li>
-            Add routes in <code>src/routes</code> and tweak visual tokens in{' '}
-            <code>src/styles.css</code>.
-          </li>
-        </ul>
       </section>
     </main>
   )

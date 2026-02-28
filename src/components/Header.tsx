@@ -57,27 +57,26 @@ export default function Header() {
             Home
           </Link>
           <Link
-            to="/blog"
+            to="/pokemon/with-loader"
             className="nav-link"
             activeProps={{ className: 'nav-link is-active' }}
           >
-            Blog
+            Loader
           </Link>
           <Link
-            to="/about"
+            to="/pokemon/client"
             className="nav-link"
             activeProps={{ className: 'nav-link is-active' }}
           >
-            About
+            Client
           </Link>
-          <a
-            href="https://tanstack.com/start/latest/docs/framework/react/overview"
+          <Link
+            to="/pokemon/data-only"
             className="nav-link"
-            target="_blank"
-            rel="noreferrer"
+            activeProps={{ className: 'nav-link is-active' }}
           >
-            Docs
-          </a>
+            Data Only
+          </Link>
         </div>
       </nav>
     </header>
