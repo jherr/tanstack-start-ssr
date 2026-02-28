@@ -1,6 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
-@plugin "@tailwindcss/typography";
 
 @theme {
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
@@ -152,24 +151,6 @@ pre code {
   border-radius: 0;
   font-size: inherit;
   color: inherit;
-}
-
-.prose pre {
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #1d2e45;
-  color: #e8efff;
-  overflow-x: auto;
-}
-
-.prose {
-  overflow-wrap: anywhere;
-}
-
-.prose table {
-  display: block;
-  width: 100%;
-  overflow-x: auto;
 }
 
 .page-wrap {
